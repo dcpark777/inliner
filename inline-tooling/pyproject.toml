@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mypkg"
+version = "0.1.0"
+description = "Example first-party library, shipped to KFP via local inline-compile."
+requires-python = ">=3.10"
+# Your library's runtime deps. These must exist in the deps-only image (and in
+# the Spark executor image). The inline tooling ships your CODE, never these.
+dependencies = [
+    # "pandas>=2",
+    # "pyspark>=3.5",
+]
+
+[project.optional-dependencies]
+# Laptop-side tooling. Never installed in the image; never imported by prod.
+dev = [
+    "kfp>=2.14,<3",
+    "pyyaml",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
