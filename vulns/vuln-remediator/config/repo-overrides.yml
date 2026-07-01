@@ -1,0 +1,15 @@
+# EXCEPTIONS ONLY. Should trend toward empty across a conformant fleet. A repo
+# that needs an entry here is a conformance smell (fold it into a copier/libcst
+# campaign), not a permanent snowflake descriptor.
+#
+# Only two kinds of entry belong here:
+#   1. Detection ambiguity: a vestigial file that makes detect.py mis-classify.
+#   2. The local test command that maps the hour-long Jenkins pipeline down to a
+#      fast local Tier 2 gate (a judgment call, so it's legitimately declared).
+#
+# Example (delete when not needed):
+#
+# repos:
+#   some-legacy-service:
+#     force_manager: pip          # override detect.py (has a stale environment.yml)
+#     local_test_cmd: "pytest -q tests/smoke"

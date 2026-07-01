@@ -1,0 +1,22 @@
+# Curated risk rules. Human-edited, rarely. This file is DATA, not procedure —
+# the skill reads it; it never contains repo facts or Jenkins internals.
+version_policy:
+  # How far up a package may be bumped to clear a vuln: patch | minor | major.
+  # The resolver gets this as a constraint CEILING, so it cannot pick higher.
+  max_bump: minor
+
+  # Per-package stricter caps. The scientific stack barely honors semver, so a
+  # "minor" bump there can break you — pin these to patch. Extend as the fleet
+  # teaches you which packages are fragile. Names are matched canonically.
+  overrides:
+    numpy: patch
+    scipy: patch
+    pandas: patch
+    torch: patch
+    tensorflow: patch
+    scikit-learn: patch
+
+  # What to do when a fix requires exceeding the cap (e.g. major-only fix) or a
+  # bump is forced transitively past the cap: flag | drop | fail.
+  # 'flag' keeps the tool honest — surface to a human, don't force or silently drop.
+  on_violation: flag
